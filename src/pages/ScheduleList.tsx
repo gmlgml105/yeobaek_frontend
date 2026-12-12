@@ -2,8 +2,6 @@ import { ScreenShell } from '../components/ScreenShell';
 import { destinationLabel } from '../lib/destinations';
 import { BellButton, BottomNav } from '../components/TripParts';
 import { plusBrand, plusCircle28 } from '../components/icons';
-import jejuPhoto from '../assets/destination-jeju.jpg';
-import { useAppState } from '../lib/appState';
 import { useNav } from '../lib/navigation';
 import { Trip, tripTitle, useTrips } from '../lib/tripStore';
 import { DestinationThumb, tripDateRange, tripPeopleLine } from '../utils/tripFormat';
@@ -11,7 +9,6 @@ import { DestinationThumb, tripDateRange, tripPeopleLine } from '../utils/tripFo
 /** Mobile 11 My Schedules · 나의 여행 */
 export function ScheduleList() {
   const { push } = useNav();
-  const { showToast } = useAppState();
   const { trips, draft, startNewTrip } = useTrips();
   const unsaved = draft && !trips.some((t) => t.id === draft.id) ? draft : null;
 
@@ -53,23 +50,6 @@ export function ScheduleList() {
             <ScheduleCard trip={trip} onOpen={() => push({ name: 'dayPlan', tripId: trip.id })} />
           </li>
         ))}
-        <li>
-          {/* Figma에 그려진 예시 일정 — 실제 데이터가 아님을 표시하고, 누르면 안내만 보여 준다 */}
-          <button
-            type="button"
-            className="schedule-card is-sample"
-            onClick={() => showToast('제주 일정은 Figma에 그려진 예시예요. + 버튼으로 내 여행을 만들어 보세요.')}
-          >
-            <img className="schedule-photo" src={jejuPhoto} alt="" />
-            <span className="schedule-chips">
-              <span className="chip">국내 · 예시 일정</span>
-              <span className="schedule-place">대한민국 · 제주</span>
-            </span>
-            <strong className="schedule-title">제주, 바다를 따라</strong>
-            <span className="schedule-meta">2026.12.05 – 12.07 · 2명</span>
-            <span className="schedule-sub">성산일출봉 · 다음 여행을 위한 샘플</span>
-          </button>
-        </li>
       </ul>
 
       <button type="button" className="btn-outline btn-icon" onClick={newTrip}>

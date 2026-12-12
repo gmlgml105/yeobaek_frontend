@@ -3323,10 +3323,6 @@ button.rail-card:hover {
   color: var(--brand-600);
 }
 
-.schedule-card.is-sample .chip {
-  background: var(--mist-100);
-}
-
 .ai-tile {
   display: flex;
   flex-direction: column;
